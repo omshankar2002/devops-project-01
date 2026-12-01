@@ -5,6 +5,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'omshankar2002/simple-nodejs-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        KUBECONFIG = '/var/lib/jenkins/.kube/config'
     }
 
     stages {
@@ -57,11 +58,29 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    echo "Deploying application to Kubernetes..."
+
+                    kubectl set image deployment/nodejs-deployment \
+                    nodejs-container=$DOCKER_IMAGE:$BUILD_NUMBER \
+                    -n devops-app
+
+                    kubectl rollout status deployment/nodejs-deployment \
+                    -n devops-app --timeout=180s
+
+                    kubectl get pods -n devops-app
+                '''
+            }
+        }
     }
 
     post {
         success {
             echo 'CI/CD Pipeline completed successfully!'
+            echo 'Application deployed to Kubernetes!'
         }
 
         failure {
