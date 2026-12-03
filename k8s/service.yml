@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: nodejs-service
+  namespace: devops-app
+spec:
+  type: ClusterIP
+  selector:
+    app: simple-nodejs-app
+  ports:
+    - port: 3000
+      targetPort: 3000
+      protocol: TCP
+
+

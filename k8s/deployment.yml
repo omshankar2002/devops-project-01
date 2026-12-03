@@ -17,6 +17,13 @@ spec:
         - name: nodejs-container
           image: omshankar2002/simple-nodejs-app:latest
           imagePullPolicy: Always
+
+          envFrom:
+            - configMapRef:
+                name: nodejs-config
+            - secretRef:
+                name: nodejs-secret
+
           ports:
             - containerPort: 3000
           resources:

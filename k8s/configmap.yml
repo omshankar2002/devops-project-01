@@ -1,0 +1,9 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: nodejs-config
+  namespace: devops-app
+data:
+  APP_ENV: "production"
+  LOG_LEVEL: "info"
+  APP_MESAGE: "Running on Kubernetes"
